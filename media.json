@@ -1,0 +1,22 @@
+{
+  "categories": [
+    "Movies",
+    "Clips"
+  ],
+  "media": [
+    {
+      "title": "Example Trailer",
+      "category": "Movies",
+      "path": "media/Movies/example-trailer.mp4",
+      "type": "video",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Funny Moment",
+      "category": "Clips",
+      "path": "media/Clips/funny-01.mkv",
+      "type": "video",
+      "date": "2026-12-15"
+    }
+  ]
+}
