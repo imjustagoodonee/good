@@ -37,15 +37,15 @@ body {
   background: var(--bg);
   display: flex;
   align-items: center;
-  padding: 0 12px;
-  gap: 12px;
+  padding: 0 8px;
+  gap: 8px;
   border-bottom: 1px solid var(--border);
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
@@ -60,6 +60,7 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .menu-btn:hover, .icon-btn:hover {
@@ -77,36 +78,38 @@ body {
   user-select: none;
   text-decoration: none;
   color: var(--text);
+  flex-shrink: 0;
 }
 
 .logo span {
   display: none;
 }
 
-@media (min-width: 500px) {
+@media (min-width: 600px) {
   .logo span {
     display: inline;
   }
 }
 
-/* Search */
+/* Search - shrinks on mobile so Upload stays visible */
 .search-box {
   flex: 1;
+  min-width: 0;
   max-width: 640px;
   display: flex;
-  height: 40px;
-  margin: 0 auto;
+  height: 36px;
 }
 
 .search-box input {
   flex: 1;
+  min-width: 0;
   background: var(--bg);
   border: 1px solid var(--border);
   border-right: none;
   border-radius: 40px 0 0 40px;
-  padding: 0 16px;
+  padding: 0 12px;
   color: var(--text);
-  font-size: 16px;
+  font-size: 15px;
   outline: none;
 }
 
@@ -119,7 +122,8 @@ body {
   border: 1px solid var(--border);
   border-left: none;
   border-radius: 0 40px 40px 0;
-  width: 64px;
+  width: 48px;
+  flex-shrink: 0;
   color: var(--text);
   cursor: pointer;
   display: flex;
@@ -135,22 +139,24 @@ body {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
 }
 
-/* Upload button in header */
+/* Upload button - ALWAYS visible */
 .upload-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 4px;
   background: var(--accent);
   color: #fff;
   text-decoration: none;
-  padding: 8px 14px;
-  border-radius: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   font-size: 14px;
   font-weight: 500;
   transition: background 0.15s;
+  flex-shrink: 0;
 }
 
 .upload-btn:hover {
@@ -162,6 +168,12 @@ body {
 }
 
 @media (min-width: 480px) {
+  .upload-btn {
+    width: auto;
+    height: auto;
+    padding: 8px 14px;
+    border-radius: 20px;
+  }
   .upload-text {
     display: inline;
   }
@@ -256,7 +268,6 @@ body {
   }
 }
 
-/* Card */
 .media-card {
   cursor: pointer;
   transition: transform 0.15s;
@@ -414,7 +425,7 @@ body {
   margin-top: 12px;
 }
 
-/* ===== Sidebar (mobile) ===== */
+/* ===== Sidebar ===== */
 .sidebar-overlay {
   display: none;
   position: fixed;
@@ -485,7 +496,6 @@ body {
   background: var(--bg-hover);
 }
 
-/* Empty / Loading */
 .empty, .loading {
   grid-column: 1 / -1;
   text-align: center;
@@ -566,7 +576,6 @@ body {
   border-color: #1c62b9;
 }
 
-/* File drop */
 .file-drop {
   position: relative;
   border: 2px dashed var(--border);
@@ -605,7 +614,6 @@ body {
   opacity: 0.7;
 }
 
-/* Selected files list */
 .file-list {
   margin-top: 14px;
   display: flex;
@@ -649,7 +657,6 @@ body {
   color: var(--accent);
 }
 
-/* Details per file */
 .detail-item {
   background: var(--bg);
   border-radius: 10px;
@@ -698,7 +705,6 @@ body {
   border-color: #1c62b9;
 }
 
-/* Generate button */
 .generate-area {
   margin: 24px 0;
   text-align: center;
@@ -721,7 +727,6 @@ body {
   background: var(--accent-hover);
 }
 
-/* Result */
 .result-card .steps {
   margin: 16px 0 20px;
   display: flex;
@@ -791,4 +796,18 @@ body {
   max-height: 400px;
   overflow-y: auto;
   color: #b5e853;
+}
+
+.replace-box {
+  background: #1a1a1a;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.replace-box strong {
+  color: var(--accent);
 }

@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Header -->
   <header class="header">
     <div class="header-left">
       <a href="index.html" class="logo">
@@ -22,18 +21,17 @@
       </a>
     </div>
     <div class="header-right">
-      <a href="index.html" class="back-btn">← Back to library</a>
+      <a href="index.html" class="back-btn">← Back</a>
     </div>
   </header>
 
   <main class="upload-page">
     <h1>Add Media</h1>
     <p class="upload-desc">
-      This page helps you generate the correct <code>media.json</code> entries.<br>
-      Because this is a static GitHub Pages site, the actual files must still be uploaded to the repo manually.
+      This page builds a new <code>media.json</code> for you.<br>
+      After generating, you download it and replace the old file in your GitHub repo.
     </p>
 
-    <!-- Step 1: Category -->
     <section class="upload-card">
       <h2>1. Category</h2>
       <div class="form-row">
@@ -45,7 +43,6 @@
       </div>
     </section>
 
-    <!-- Step 2: Files -->
     <section class="upload-card">
       <h2>2. Select files</h2>
       <div class="file-drop" id="fileDrop">
@@ -58,42 +55,47 @@
       <div id="fileList" class="file-list"></div>
     </section>
 
-    <!-- Step 3: Details (auto-filled, editable) -->
     <section class="upload-card" id="detailsSection" style="display:none;">
       <h2>3. Check details</h2>
       <div id="detailsList"></div>
     </section>
 
-    <!-- Generate button -->
     <div class="generate-area" id="generateArea" style="display:none;">
-      <button class="generate-btn" id="generateBtn">Generate media.json entries</button>
+      <button class="generate-btn" id="generateBtn">Generate media.json</button>
     </div>
 
-    <!-- Result -->
     <section class="upload-card result-card" id="resultSection" style="display:none;">
-      <h2>✅ Ready</h2>
-      <p>Do these two things:</p>
+      <h2>Ready – do these 2 steps</h2>
 
       <div class="steps">
         <div class="step">
           <div class="step-num">1</div>
           <div>
-            <strong>Upload the media files</strong> into the correct folder in your repo:<br>
-            <code id="folderPath">media/CategoryName/</code>
+            <strong>Upload your media files</strong> into GitHub:<br>
+            Go to your repo → open or create folder<br>
+            <code id="folderPath">media/CategoryName/</code><br>
+            then upload the actual video/image files there.
           </div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
           <div>
-            <strong>Replace</strong> your current <code>media.json</code> with the new one below
-            (or copy the new entries into it).
+            <strong>Replace media.json</strong><br>
+            Download the file below, then in GitHub:<br>
+            click the old <code>media.json</code> → pencil icon → 
+            delete everything → paste new content → Commit.
           </div>
         </div>
       </div>
 
       <div class="json-actions">
+        <button class="secondary-btn" id="downloadBtn">⬇ Download media.json</button>
         <button class="secondary-btn" id="copyBtn">Copy JSON</button>
-        <button class="secondary-btn" id="downloadBtn">Download media.json</button>
+      </div>
+
+      <div class="replace-box">
+        <strong>Tip:</strong> After you replace media.json and upload the files, 
+        wait ~30 seconds and refresh the homepage. New items will appear under “Latest”.
       </div>
 
       <pre id="jsonOutput" class="json-output"></pre>
