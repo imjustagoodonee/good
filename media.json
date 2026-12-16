@@ -1,9 +1,17 @@
 {
   "categories": [
     "Movies",
-    "Clips"
+    "Clips",
+    "bbc"
   ],
   "media": [
+    {
+      "title": "IMG_20260908_003838_192",
+      "category": "bbc",
+      "path": "media/bbc/IMG_20260908_003838_192.jpg",
+      "type": "image",
+      "date": "2026-12-16"
+    },
     {
       "title": "Example Trailer",
       "category": "Movies",
